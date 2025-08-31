@@ -1,5 +1,6 @@
 import random
 import pyperclip
+import string
 
 
 class PasswordGenerator:
@@ -7,8 +8,8 @@ class PasswordGenerator:
 
     def generate(self) -> str:
         """Generate and return a random password. Also copies it to clipboard."""
-        letters = list("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
-        numbers = list("0123456789")
+        letters = list(string.ascii_letters)  # 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        numbers = list(string.digits)  # '0123456789'
         symbols = list("!#$%&()*+")
 
         password_letters = [random.choice(letters) for _ in range(random.randint(8, 10))]
